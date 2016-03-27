@@ -252,7 +252,7 @@ These values are used to configure your graphics card when drawing the map.
      dimension="terra / nether / ender"
      closestZoomSize="12"
      cameraAngle="45"
-     cameraElevation="45 / 10 - 90"
+     cameraElevation="45"
      north="-z / +z / -x / +x" <!-- compass rose north direction -->
      compassRose="" <!-- custom image path --> >
 
@@ -302,9 +302,9 @@ Increasing this number requires more memory, so making it too large may result i
 | 45 (north at upper right)
 |-
 | cameraElevation
-| This specifies the angle of elevation for the camera, in degrees. 0 is looking horizontally, 90 is looking directly down. Defaults to 45. Choose 30 for a more traditional isometric view.
+| This specifies the angle of elevation for the camera, in degrees. 10 is looking mostly horizontal, 90 is looking directly down. Defaults to 45. Choose 30 for a more traditional isometric view.
 | no
-| an angle in degrees from 0 to 90
+| an angle in degrees from 10 to 90
 | 45
 |-
 | north
