@@ -66,18 +66,23 @@ Here’s a minimal config file for creating a single map:
 == Config node ==
 ```
 <config mode = "cmd"
-	worldDir = "D:\Minecraft\Tectonicus\level"
-	outputDir = "D:\Minecraft\Tectonicus\Map Render"
-			
+	outputDir = "D:\Minecraft\Tectonicus\Map Render"	
 	outputHtmlName = "Xoozo_Map.html"
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
-			
+        numZoomLevels = "8"
+        singlePlayerName = ""
 	numDownsampleThreads = "2"
 	eraseOutputDir = "false"
 	useCache = "true"
 	cacheDir = "D:\Minecraft\Tectonicus\Map Render\cache"
-	logFile = "D:\Minecraft\Tectonicus\Map Render\Log.txt" />
+	logFile = "D:\Minecraft\Tectonicus\Map Render\Log.txt"
+        spawnInitiallyVisible = "true"
+        playersInitiallyVisible = "true"
+        bedsInitiallyVisible = "true"
+        signsInitiallyVisible = "true"
+        portalsInitiallyVisible = "true"
+        viewsInitiallyVisible = "true" />
 ```
 
 This controls the basic setup you need to change for your computer.
@@ -93,13 +98,10 @@ This controls the basic setup you need to change for your computer.
 | mode
 | controls what mode Tectonicus runs in
 | yes
-| 'cmd' for command line mode
-'gui' to launch the gui
-
-'players' to just update player information (note Minecraft only reliably updates player information when you log out)
-
-'interactive' for secret interactive mode
-
+| 'cmd' for command line mode <br />
+'gui' to launch the gui <br />
+'players' to just update player information (note Minecraft only reliably updates player information when you log out) <br />
+'interactive' for secret interactive mode  <br />
 'views' to update views only
 | -
 |-
@@ -156,15 +158,51 @@ This controls the basic setup you need to change for your computer.
 | no
 | a complete file path
 | 'TectonicusLog.txt' in the current directory
+|-
+| spawnInitiallyVisible
+| specifies whether the spawn marker is already turned on when the final render is opened or not
+| no
+| 'true' or 'false'
+| true
+|-
+| playersInitiallyVisible
+| specifies whether players are already turned on when the final render is opened or not
+| no
+| 'true' or 'false'
+| true
+|-
+| bedsInitiallyVisible
+| specifies whether beds are already turned on when the final render is opened or not
+| no
+| 'true' or 'false'
+| true
+|-
+| signsInitiallyVisible
+| specifies whether signs are already turned on when the final render is opened or not
+| no
+| 'true' or 'false'
+| true
+|-
+| portalsInitiallyVisible
+| specifies whether portals are already turned on when the final render is opened or not
+| no
+| 'true' or 'false'
+| true
+|-
+| viewsInitiallyVisible
+| specifies whether views are already turned on when the final render is opened or not
+| no
+| 'true' or 'false'
+| true
 |}
 
 == Rasteriser node ==
 ```
-	<rasteriser type = "lwjgl"
-		    colourDepth = "32"
-		    alphaBits = "8"
-		    numSamples = "4"
-		    tileSize = "512" />
+<rasteriser type = "lwjgl"
+            colourDepth = "32"
+	    alphaBits = "8"
+	    numSamples = "4"
+	    tileSize = "512" />
 ```
 These values are used to configure your graphics card when drawing the map.
 {| class="wikitable"
@@ -221,6 +259,67 @@ These values are used to configure your graphics card when drawing the map.
 </map>
 ```
 
+{| class="wikitable"
+|-
+! Option name
+! Description
+! Required?
+! Possible values
+! Default
+|-
+| name
+| The name of the Map. 
+| no
+| Anything you want.
+| ""
+|-
+| worldDir
+| This tells Tectonicus which Minecraft world to render.
+| yes
+| file path
+| -
+|-
+| closestZoomSize
+| When zoomed-in all the way this value determines the area that will be visible in one of the rendered picture files. Increase [x] to "widen" the camera lens of this closest view. Sometimes used in conjunction with numZoomLevels (see below).
+For example, closestZoomSize=24 will create tiles that show 100% more terrain than at the default 12 (i.e. you will be "further back"). It is from these closest tiles (zoom8) that the other, wider tiles are rendered (zoom7 - zoom0).
+Increasing this number requires more memory, so making it too large may result in out-of-memory errors.
+| no
+| a number
+| 12
+|-
+| dimension
+| The dimension to draw.
+| no
+| 'terra'<br> for the regular minecraft overworld<br>
+'nether'<br> for the nether dimension<br>
+'ender'<br> for The End dimension
+| terra
+|-
+| cameraAngle
+| Use this command to change the orientation of north. The default setting of 45 produces an oblique view with north at the upper right of the map (north west at the top). Increase this number to rotate the map’s cardinal directions counter-clockwise (or decrease to rotate clockwise).  90 (or -270) will give you north at the top, 225 (or -45) will give you north at the bottom left and south east at the top; and so on.
+| no
+| an angle in degrees from -360 to 360
+| 45 (north at upper right)
+|-
+| cameraElevation
+| This specifies the angle of elevation for the camera, in degrees. 0 is looking horizontally, 90 is looking directly down. Defaults to 45. Choose 30 for a more traditional isometric view.
+| no
+| an angle in degrees from 0 to 90
+| 45
+|-
+| north
+| compass rose north direction
+| no
+| '-z' / '+z'/ '-x' / '+x'
+| -
+|-
+| compassRose
+| custom image for map compass rose
+| no
+| a file path
+| ""
+|}
+
 ===Subset===
 A sub-node of the map node, this will limit the rendering to a circular area of the world map of specified location and size, rather than rendering the entire map. This is useful when testing Tectonicus options to drastically reduce rendering time.
 
@@ -257,19 +356,11 @@ A sub-node of the map node, this will limit the rendering to a circular area of 
 A sub-node of the map node.  This controls how the map layers appear in the final rendering.
 
 ```<!-- A generated map layer -->
-<layer  dimension = "terra"
+<layer  name = "Day"
+        lighting = "day"
 	renderStyle = "normal"
-	cameraAngle = "45"
-	cameraElevation = "30"
 	imageFormat = "png"
-	imageCompressionLevel = "1.0"
-	lighting = "day"
-			
-	singlePlayerName="YourPlayerNameHere"
-						
-	numZoomLevels = "8"
-	closestZoomSize = "12"
-			
+	imageCompressionLevel = "1.0"		
 	useDefaultBlocks="true"
 	customBlocks="/Users/xxx/TectonicusTests/customBlocks.xml" />
 ```
@@ -281,13 +372,20 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 ! Possible values
 ! Default
 |-
-| dimension
-| The dimension to draw.
+| name
+| The name of the layer.
 | no
-| 'terra'<br> for the regular minecraft overworld<br>
-'nether'<br> for the nether dimension<br>
-'ender'<br> for The End dimension
-| terra
+| The name can be anything you wish.
+| ""
+|-
+| lighting
+| the lighting style to use
+| no
+| 'day' for daylight<br>
+'night' for night time lighting<br>
+'none' for no lighting (full bright)<br>
+'cave' for cave lighting (like night time, but deeper caves are darker)
+| day
 |-
 |renderStyle
 | the rendering style to use
@@ -297,18 +395,6 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 'nether' for nether rendering (strips off the nether roof)
 'exploredcaves' for only explored caves
 | regular
-|-
-| cameraAngle
-| Use this command to change the orientation of north. The default setting of 45 produces an oblique view with north at the upper right of the map (north west at the top). Increase this number to rotate the map’s cardinal directions counter-clockwise (or decrease to rotate clockwise).  90 (or -270) will give you north at the top, 225 (or -45) will give you north at the bottom left and south east at the top; and so on.
-| no
-| an angle in degrees from -360 to 360
-| 45 (north at upper right)
-|-
-| cameraElevation
-| This specifies the angle of elevation for the camera, in degrees. 0 is looking horizontally, 90 is looking directly down. Defaults to 45. Choose 30 for a more traditional isometric view.
-| no
-| an angle in degrees from 0 to 180
-| 45
 |-
 | imageFormat
 | the format to write these layer images in
@@ -323,35 +409,6 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 | no
 | a decimal between zero and one. 1 is highest quality.  Creating jpg tiles at 0.75 (75%) instead of the default png's will result 50%+ space savings.
 | 0.95
-|-
-| lighting
-| the lighting style to use
-| no
-| 'day' for daylight<br>
-'night' for night time lighting<br>
-'none' for no lighting (full bright)<br>
-'cave' for cave lighting (like night time, but deeper caves are darker)
-| day
-|-
-| singlePlayerName
-| single player minecraft worlds do not store your player name. If mapping a single player world set your name here so that your player marker and skin show up correctly
-| no
-| any minecraft user name
-| empty
-|-
-| numZoomLevels
-| the number of zoom levels to draw (applies to all maps).  By increasing this number you’re able to see more of the world when the map first loads, and it takes more steps to get to the most detailed zoom level.
-| no
-| a number
-| 8
-|-
-| closestZoomSize
-| When zoomed-in all the way this value determines the area that will be visible in one of the rendered picture files. Increase [x] to "widen" the camera lens of this closest view. Sometimes used in conjunction with numZoomLevels (see below).
-For example, closestZoomSize=24 will create tiles that show 100% more terrain than at the default 12 (i.e. you will be "further back"). It is from these closest tiles (zoom8) that the other, wider tiles are rendered (zoom7 - zoom0).
-Increasing this number requires more memory, so making it too large may result in out-of-memory errors.
-| no
-| a number
-| 12
 |-
 | useDefaultBlocks
 | specifies whether to render using the default set of blocks or not
@@ -370,7 +427,7 @@ Increasing this number requires more memory, so making it too large may result i
 
 Sub-nodes of a map node, these options control which markers appear on the final rendered map.
 ```
-<signs filter="special" initiallyVisible="true" />
+<signs filter="special" />
 <players filter="all" playerFilterFile="players.txt" initiallyVisible="true" />
 <portals filter="all" initiallyVisible="true" />
 <spawn show="true" intiallyVisible="true" />
@@ -395,12 +452,49 @@ Sub-nodes of a map node, these options control which markers appear on the final
 'special' to export signs which begin and end with one of the special characters: ! # - or ~. E.g. a sign like "-- lookout point --"
 Empty signs will always be skipped
 | special
+|}
+
+====Views====
+
+{| class="wikitable"
 |-
-| initiallyVisible
-| specifies whether signs are already turned on when the final render is opened or not
+! Option name
+! Description
+! Required?
+! Possible values
+! Default
+|-
+| filter
+| a filter to apply when exporting view markers
 | no
-| 'true' or 'false'
-| true
+| 'all' for all views or 'none' for none
+| all
+|-
+| imageFormat
+| the format to write the view images in
+| no
+| 'png' for png files (highest quality, largest file size)<br>
+'gif' for gif files (max 256 colours per image. Good quality and file size if using default minecraft textures or another low-colour texture pack)<br>
+'jpg' for jpg files (variable quality, good for photo realistic texture packs)
+| png
+|-
+| imageCompressionLevel
+| the image compression level to use (only applies when using jpg image format)
+| no
+| a decimal between zero and one. 1 is highest quality.  Creating jpg tiles at 0.75 (75%) instead of the default png's will result 50%+ space savings.
+| 0.95
+|-
+| drawDistance
+| distance in number of blocks to show in the image
+| no
+| integer value greater than 0
+| 200
+|-
+| fov
+| the field of view of the image
+| no
+| 30 - 110 (same as Minecraft)
+| 70
 |}
 
 ====Players====
@@ -433,12 +527,6 @@ Should contain one player name per line (the same as a minecraft ops file)
 | no
 | a file path
 | empty
-|-
-| initiallyVisible
-| specifies whether players are already turned on when the final render is opened or not
-| no
-| 'true' or 'false'
-| true
 |}
 
 ====Portals====
@@ -456,52 +544,6 @@ Should contain one player name per line (the same as a minecraft ops file)
 | no
 | 'all' for all portals or 'none' for none
 | all
-|-
-| initiallyVisible
-| specifies whether portals are already turned on when the final render is opened or not
-| no
-| 'true' or 'false'
-| true
-|}
-
-====Spawn====
-
-{| class="wikitable"
-|-
-! Option name
-! Description
-! Required?
-! Possible values
-! Default
-|-
-| show
-| whether to export the spawn position or not
-| no
-| 'true' or 'false'
-| true
-|-
-| initiallyVisible
-| specifies whether the spawn point is already turned on when the final render is opened or not
-| no
-| 'true' or 'false'
-| true
-|}
-
-====Beds====
-
-{| class="wikitable"
-|-
-! Option name
-! Description
-! Required?
-! Possible values
-! Default
-|-
-| initiallyVisible
-| specifies whether beds are already turned on when the final render is opened or not
-| no
-| 'true' or 'false'
-| true
 |}
 
 == Tweeks Node ==
