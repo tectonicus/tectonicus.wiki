@@ -179,7 +179,7 @@ This controls the basic setup you need to change for your computer.  Only 'mode'
 | true
 |}
 
-== Rasteriser node ==
+== Rasteriser node (Optional) ==
 ```
 <rasteriser type = "lwjgl"
             colourDepth = "32"
@@ -187,42 +187,38 @@ This controls the basic setup you need to change for your computer.  Only 'mode'
 	    numSamples = "4"
 	    tileSize = "512" />
 ```
-These values are used to configure your graphics card when drawing the map.
+
+These values are used to configure your graphics card when drawing the map. All attributes are optional.
+
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | type
 | the rasteriser type to use.
-| no
 | 'lwjgl' for the OpenGL / LWJGL renderer (currently the only option)
 | 'lwjgl'
 |-
 | colourDepth
 | colour depth to perform rendering in
-| no
 | 16, 24 or 32
 | 32
 |-
 | alphaBits
 | number of alpha bits to use when rendering. Set this to zero if you have display initialisation problems.
-| no
 | 0 or 8
 | 8
 |-
 | numSamples
 | the number of antialiasing samples to use. Use 0 or 1 to disable antialiasing (may help compatibility)
-| no
 | 0, 1, 2, 4, 8 or 16
 | 4
 |-
 | tileSize
 | the size of the output image tiles, in pixels
-| no
 | a number between 64 and 1024
 | 512
 |}
@@ -231,7 +227,7 @@ These values are used to configure your graphics card when drawing the map.
 ```
 <!-- Maps to process (must have at least one map) -->
 <map name=""
-     worldDir="/Users/xxxx/AppData/Roaming/.minecraft/saves/My World" <!-- required -->
+     worldDir="/Users/xxxx/AppData/Roaming/.minecraft/saves/My World" <!-- REQUIRED -->
      dimension="terra / nether / ender"
      closestZoomSize="12"
      cameraAngle="45"
@@ -242,23 +238,22 @@ These values are used to configure your graphics card when drawing the map.
 </map>
 ```
 
+Only the 'worldDir' attribute is required, all other attributes are optional.
+
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | name
 | The name of the Map. 
-| no
 | Anything you want.
 | ""
 |-
 | worldDir
 | This tells Tectonicus which Minecraft world to render.
-| yes
 | file path
 | -
 |-
@@ -266,13 +261,11 @@ These values are used to configure your graphics card when drawing the map.
 | When zoomed-in all the way this value determines the area that will be visible in one of the rendered picture files. Increase [x] to "widen" the camera lens of this closest view. Sometimes used in conjunction with numZoomLevels (see below).
 For example, closestZoomSize=24 will create tiles that show 100% more terrain than at the default 12 (i.e. you will be "further back"). It is from these closest tiles (zoom8) that the other, wider tiles are rendered (zoom7 - zoom0).
 Increasing this number requires more memory, so making it too large may result in out-of-memory errors.
-| no
 | a number
 | 12
 |-
 | dimension
 | The dimension to draw.
-| no
 | 'terra'<br> for the regular minecraft overworld<br>
 'nether'<br> for the nether dimension<br>
 'ender'<br> for The End dimension
@@ -280,25 +273,21 @@ Increasing this number requires more memory, so making it too large may result i
 |-
 | cameraAngle
 | Use this command to change the orientation of north. The default setting of 45 produces an oblique view with north at the upper right of the map (north west at the top). Increase this number to rotate the map’s cardinal directions counter-clockwise (or decrease to rotate clockwise).  90 (or -270) will give you north at the top, 225 (or -45) will give you north at the bottom left and south east at the top; and so on.
-| no
 | an angle in degrees from -360 to 360
 | 45 (north at upper right)
 |-
 | cameraElevation
 | This specifies the angle of elevation for the camera, in degrees. 10 is looking mostly horizontal, 90 is looking directly down. Defaults to 45. Choose 30 for a more traditional isometric view.
-| no
 | an angle in degrees from 10 to 90
 | 45
 |-
 | north
 | compass rose north direction
-| no
 | '-z' / '+z'/ '-x' / '+x'
 | -
 |-
 | compassRose
 | custom image for map compass rose
-| no
 | a file path
 | ""
 |}
