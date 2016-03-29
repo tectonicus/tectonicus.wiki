@@ -406,19 +406,17 @@ Sub-nodes of a map node, these options control which markers appear on the final
 <beds initiallyVisible="true" />
 ```
 
-====Signs====
+====Signs (Optional) ====
 
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | filter
 | a filter to apply when exporting signs
-| no
 | 'all' to export all signs
 'none' to export no signs
 'special' to export signs which begin and end with one of the special characters: ! # - or ~. E.g. a sign like "-- lookout point --"
@@ -426,7 +424,7 @@ Empty signs will always be skipped
 | special
 |}
 
-====Views====
+====Views (Optional) ====
 
 {| class="wikitable"
 |-
@@ -469,19 +467,17 @@ Empty signs will always be skipped
 | 70
 |}
 
-====Players====
+====Players (Optional) ====
 
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | filter
 | a filter to apply when exporting players
-| no
 | 'all' to export all players
 
 'none' to export no players
@@ -496,29 +492,26 @@ Empty signs will always be skipped
 | playerFilterFile
 | a path to a text file to use with the 'whitelist' and 'blacklist' options.
 Should contain one player name per line (the same as a minecraft ops file)
-| no
 | a file path
 | empty
 |}
 
-====Portals====
+====Portals (Optional) ====
 
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | filter
 | a filter to apply when exporting portal markers
-| no
 | 'all' for all portals or 'none' for none
 | all
 |}
 
-== Tweeks Node ==
+== Tweeks Node (Optional) ==
 ```
 	<tweeks	extractLwjglNatives = "true"
 		forceLoadAwt = "false"
@@ -526,42 +519,37 @@ Should contain one player name per line (the same as a minecraft ops file)
 		force64BitNatives = "false" />
 ```
 
-These are options you shouldn't need to change, but can workaround quirks on some machines.
+These are options you shouldn't need to change, but can workaround quirks on some machines.  All attributes are optional.
 
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | extractLwjglNatives
 | whether to extract the native libraries for LWJGL before rendering
-| no
 | 'true' or 'false'
 | true
 |-
 | forceLoadAwt
 | force the loading of the Awt display system when Tectonicus starts
-| no
 | 'true' or 'false'
 | false
 |-
 | force32BitNatives
 | force the use of 32bit native library files (.dll and .so). Use this if the autodetection of 32bit or 64bit picks the wrong one for your computer
-| no
 | 'true' or 'false'
 | false
 |-
 | force64BitNatives
 | force the use of 64bit native library files (.dll and .so). Use this if the autodetection of 32bit or 64bit picks the wrong one for your computer
-| no
 | 'true' or 'false'
 | false
 |}
 
-== Debug node ==
+== Debug node (Optional) ==
 ```
 	<debug maxTiles = "-1" />
 ```
@@ -572,13 +560,11 @@ These are debugging options not intended for general use.
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | maxTiles
 | sets a maximum amount of tiles to draw, after which drawing stops.
-| no
 | any positive number, or -1 to disable
 | -1 (disabled)
 |}
