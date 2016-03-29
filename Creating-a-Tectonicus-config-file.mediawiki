@@ -292,7 +292,7 @@ Increasing this number requires more memory, so making it too large may result i
 | ""
 |}
 
-===Subset===
+===Subset (Optional)===
 A sub-node of the map node, this will limit the rendering to a circular area of the world map of specified location and size, rather than rendering the entire map. This is useful when testing Tectonicus options to drastically reduce rendering time.
 
 ```
@@ -398,15 +398,11 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 ===Markers===
 
 Sub-nodes of a map node, these options control which markers appear on the final rendered map.
-```
-<signs filter="special" />
-<players filter="all" playerFilterFile="players.txt" initiallyVisible="true" />
-<portals filter="all" initiallyVisible="true" />
-<spawn show="true" intiallyVisible="true" />
-<beds initiallyVisible="true" />
-```
 
 ====Signs (Optional) ====
+```
+<signs filter="special" />
+```
 
 {| class="wikitable"
 |-
@@ -468,6 +464,9 @@ Empty signs will always be skipped
 |}
 
 ====Players (Optional) ====
+```
+<players filter="all" playerFilterFile="players.txt" />
+```
 
 {| class="wikitable"
 |-
@@ -497,6 +496,9 @@ Should contain one player name per line (the same as a minecraft ops file)
 |}
 
 ====Portals (Optional) ====
+```
+<portals filter="all" />
+```
 
 {| class="wikitable"
 |-
