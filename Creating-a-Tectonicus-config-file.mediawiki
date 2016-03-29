@@ -65,8 +65,8 @@ Here’s a minimal config file for creating a single map:
 
 == Config node ==
 ```
-<config mode = "cmd"
-	outputDir = "D:\Minecraft\Tectonicus\Map Render"	
+<config mode = "cmd"  <!-- REQUIRED -->
+	outputDir = "D:\Minecraft\Tectonicus\Map Render" <!-- REQUIRED -->
 	outputHtmlName = "Xoozo_Map.html"
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
@@ -85,113 +85,96 @@ Here’s a minimal config file for creating a single map:
         viewsInitiallyVisible = "true" />
 ```
 
-This controls the basic setup you need to change for your computer.
+This controls the basic setup you need to change for your computer.  Only 'mode' and 'outputDir' are required, all other attributes are optional.
 
 {| class="wikitable"
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | mode
 | controls what mode Tectonicus runs in
-| yes
 | 'cmd' for command line mode <br />
 'gui' to launch the gui <br />
 'players' to just update player information (note Minecraft only reliably updates player information when you log out) <br />
 'interactive' for secret interactive mode  <br />
 'views' to update views only
-| -
+| This is a required attribute that must be set by the user
 |-
 | outputDir
 | specifies the output folder to put the generated files and folders in.  Will be created if it doesn't exist.
-| yes
 | a directory path
-| -
+| This is a required attribute that must be set by the user
 |-
 |outputHtmlName
 |the name for the generated html file
-| no
 | a file name
 | map.html
 |-
 |minecraftJar
 | specifies the path to your client minecraft.jar which Tectonicus reads (not runs) for resources such as texture packs.
-| no
 | a file path
 | this will be autodetected if not set and you have played minecraft on the computer you are using
 |-
 | texturePack
 | specify a path to a minecraft texture pack if you want to use textures other than the default minecraft ones. HD texture packs can be used.
-| no
 | a file path
 | none (uses regular minecraft textures)
 |-
 | numDownsampleThreads
 | choose how many threads (cpu cores) to use when creating the layer images
-| no
 | a number
 | defaults to your computer's number of cpu cores
 |-
 | eraseOutputDir
 | if set, will delete the *entire* contents of the output dir. Useful if you want to force Tectonicus to start from scratch
-| no
 | 'true' or 'false'
 | false
 |-
 | useCache
 | turn this on and Tectonicus will attempt to use the cache information so it only draws the  bits of the map that have changed since last time
-| no
 | 'true' or 'false'
 | true
 |-
 | cacheDir
 | specify a path to where the tectonicus cache file will be stored. usually this should be a folder in the output directory
-| no
 | a directory path
 | none
 |-
 | logFile
 | specifies an alternate destination file for the log file
-| no
 | a complete file path
 | 'TectonicusLog.txt' in the current directory
 |-
 | spawnInitiallyVisible
 | specifies whether the spawn marker is already turned on when the final render is opened or not
-| no
 | 'true' or 'false'
 | true
 |-
 | playersInitiallyVisible
 | specifies whether players are already turned on when the final render is opened or not
-| no
 | 'true' or 'false'
 | true
 |-
 | bedsInitiallyVisible
 | specifies whether beds are already turned on when the final render is opened or not
-| no
 | 'true' or 'false'
 | true
 |-
 | signsInitiallyVisible
 | specifies whether signs are already turned on when the final render is opened or not
-| no
 | 'true' or 'false'
 | true
 |-
 | portalsInitiallyVisible
 | specifies whether portals are already turned on when the final render is opened or not
-| no
 | 'true' or 'false'
 | true
 |-
 | viewsInitiallyVisible
 | specifies whether views are already turned on when the final render is opened or not
-| no
 | 'true' or 'false'
 | true
 |}
