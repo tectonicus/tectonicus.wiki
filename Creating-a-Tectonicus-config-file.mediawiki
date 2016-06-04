@@ -68,6 +68,7 @@ Here’s a minimal config file for creating a single map:
 <config mode = "cmd"  <!-- REQUIRED -->
 	outputDir = "D:\Minecraft\Tectonicus\Map Render" <!-- REQUIRED -->
 	outputHtmlName = "Xoozo_Map.html"
+        defaultSkin="steve"
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
         numZoomLevels = "8"
@@ -112,6 +113,11 @@ This controls the basic setup you need to change for your computer.  Only 'mode'
 |the name for the generated html file
 | a file name
 | map.html
+|-
+|defaultSkin
+| the skin to use for creating the icon for players with no custom skin
+| texture pack file path or local file path
+| steve
 |-
 |minecraftJar
 | specifies the path to your client minecraft.jar which Tectonicus reads (not runs) for resources such as texture packs.
