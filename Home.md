@@ -10,7 +10,7 @@ Tectonicus is written in Java.  In order to build it you'll need the Java SE Dev
 5. Make sure Import existing Eclipse projects is selected, then click Finish.
 6. Right-click on your project in the Package Explorer and select Gradle->Refresh Gradle Project
 7. Click on Window->Show View->Other... and select Gradle->Gradle Tasks
-8. Under task':build' double-click on the 'createPackage' task
+8. Under build tasks double-click on the 'createPackage' task
 9. If everything worked correctly, a new Tectonicus jar and zip file will have been created in the tectonicus\build\libs and tectonicus\build\distributions directories respectively.
 
 ### IntelliJ IDEA
@@ -20,7 +20,7 @@ Tectonicus is written in Java.  In order to build it you'll need the Java SE Dev
 4. Make sure a Project SDK is set in the Project Structure settings.
 5. Click 'Import Gradle project' on the notification and accept the defaults, then click OK.
 6. Click on View->Tool Windows->Gradle
-7. A new pane should open on the right with a list of the build tasks.  Double-click Tasks->task ':build'->createPackage.
+7. A new pane should open on the right with a list of the build tasks.  Double-click Tasks->build->createPackage.
 8. If everything worked correctly, a new Tectonicus jar and zip file will have been created in the tectonicus\build\libs and tectonicus\build\distributions directories respectively.
 
 ### NetBeans IDE
