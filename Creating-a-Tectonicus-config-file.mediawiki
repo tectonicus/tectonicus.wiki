@@ -71,6 +71,7 @@ Here’s a minimal config file for creating a single map:
         defaultSkin="steve"
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
+	useOldColorPalette = "false"
         numZoomLevels = "8"
         singlePlayerName = ""
 	numDownsampleThreads = "2"
@@ -128,6 +129,11 @@ This controls the basic setup you need to change for your computer.  Only 'mode'
 | specify a path to a minecraft texture pack if you want to use textures other than the default minecraft ones. HD texture packs can be used.
 | a file path
 | none (uses regular minecraft textures)
+|-
+| useOldColorPalette
+| set to true if you want to use the old color palette for Banners and Beacon beams
+| 'true' or 'false'
+| false
 |-
 | numDownsampleThreads
 | choose how many threads (cpu cores) to use when creating the layer images
