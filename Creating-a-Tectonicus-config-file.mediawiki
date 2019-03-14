@@ -52,7 +52,7 @@ Here’s a minimal config file for creating a single map:
 ```
 <?xml version="1.0"?>
 <tectonicus version="2">
-	<config mode="cmd" outputDir="myoutputdirectory"/>
+	<config outputDir="myoutputdirectory"/>
 
 	<map name="mymapname" worldDir="/path/to/level.dat">
 		<layer name="Day" lighting="day"/>
@@ -65,7 +65,7 @@ Here’s a minimal config file for creating a single map:
 
 == Config node ==
 ```
-<config mode = "cmd"  <!-- REQUIRED -->
+<config mode = "cmd"
 	outputDir = "D:\Minecraft\Tectonicus\Map Render" <!-- REQUIRED -->
 	outputHtmlName = "Xoozo_Map.html"
         defaultSkin="steve"
@@ -87,7 +87,7 @@ Here’s a minimal config file for creating a single map:
         viewsInitiallyVisible = "true" />
 ```
 
-This controls the basic setup you need to change for your computer.  Only 'mode' and 'outputDir' are required, all other attributes are optional.
+This controls the basic setup you need to change for your computer.  Only 'outputDir' is required, all other attributes are optional.
 
 {| class="wikitable"
 |-
@@ -103,7 +103,7 @@ This controls the basic setup you need to change for your computer.  Only 'mode'
 'players' to just update player information (note Minecraft only reliably updates player information when you log out) <br />
 'interactive' for secret interactive mode  <br />
 'views' to update views only
-| This is a required attribute that must be set by the user
+| cmd
 |-
 | outputDir
 | specifies the output folder to put the generated files and folders in.  Will be created if it doesn't exist.
