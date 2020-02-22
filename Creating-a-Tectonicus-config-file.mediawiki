@@ -66,7 +66,7 @@ Here’s a minimal config file for creating a single map:
 == Config node ==
 ```
 <config mode = "cmd"
-	outputDir = "D:\Minecraft\Tectonicus\Map Render" <!-- REQUIRED -->
+	outputDir = "D:\Tectonicus\Map Render"
 	outputHtmlName = "Xoozo_Map.html"
         defaultSkin="steve"
 	minecraftJar = "filepath to minecraft.jar"
@@ -77,7 +77,7 @@ Here’s a minimal config file for creating a single map:
 	numDownsampleThreads = "2"
 	eraseOutputDir = "false"
 	useCache = "true"
-	cacheDir = "D:\Minecraft\Tectonicus\Map Render\cache"
+	cacheDir = "D:\Minecraft\Tectonicus\Map Render\Cache"
 	logFile = "D:\Minecraft\Tectonicus\Map Render\Log.txt"
         spawnInitiallyVisible = "true"
         playersInitiallyVisible = "true"
@@ -87,7 +87,7 @@ Here’s a minimal config file for creating a single map:
         viewsInitiallyVisible = "true" />
 ```
 
-This controls the basic setup you need to change for your computer.  Only 'outputDir' is required, all other attributes are optional.
+This controls the basic setup you need to change for your computer.  All attributes are optional.
 
 {| class="wikitable"
 |-
@@ -108,7 +108,7 @@ This controls the basic setup you need to change for your computer.  Only 'outpu
 | outputDir
 | specifies the output folder to put the generated files and folders in.  Will be created if it doesn't exist.
 | a directory path
-| This is a required attribute that must be set by the user
+| Defaults to the directory that Tectonicus is being run from.
 |-
 |outputHtmlName
 |the name for the generated html file
@@ -153,7 +153,7 @@ This controls the basic setup you need to change for your computer.  Only 'outpu
 | cacheDir
 | specify a path to where the tectonicus cache file will be stored. usually this should be a folder in the output directory
 | a directory path
-| none
+| outputDir/Cache
 |-
 | logFile
 | specifies an alternate destination file for the log file
