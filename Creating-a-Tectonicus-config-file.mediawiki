@@ -2,13 +2,13 @@ When running from the command line the preferred way to configure Tectonicus is 
 
 Tectonicus config files are stored as XML. If you are unfamiliar with XML, then see this basic tutorial: http://www.w3schools.com/xml/xml_syntax.asp
 
-When starting Tectonicus, to get it to parse the config file, pass a "config=" option.  For example:
+Run Tectonicus by executing the tectonicus script in the bin folder and passing it an xml config file.  For example:
 
 ```
-java -jar Tectonicus.jar config=layerConfig.xml
+bin\tectonicus -c simpleConfig.xml
 ```
 
-If you're new then it's easiest to just take the example config file and modify the file paths so they point to your world folder and output folder.
+If you're new then it's easiest to just take the simpleConfig.xml file and modify the file paths so they point to your world folder and output folder.
 
 Remember that config options are case sensitive!
 
@@ -34,7 +34,7 @@ The basic structure of the config file looks like:
 		<layer />    <!-- layer options go here -->
         </map>
 
-	<tweeks />    <!-- tweeks options go here -->
+	<tweaks />    <!-- tweaks options go here -->
 
   	<debug />    <!-- debug options go here -->
 
@@ -72,6 +72,7 @@ Here’s a minimal config file for creating a single map:
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
 	useOldColorPalette = "false"
+        useProgrammerArt = "false"
         numZoomLevels = "8"
         singlePlayerName = ""
 	numDownsampleThreads = "2"
@@ -79,6 +80,7 @@ Here’s a minimal config file for creating a single map:
 	useCache = "true"
 	cacheDir = "D:\Minecraft\Tectonicus\Map Render\Cache"
 	logFile = "D:\Minecraft\Tectonicus\Map Render\Log.txt"
+        loggingLevel = "DEBUG"
         spawnInitiallyVisible = "true"
         playersInitiallyVisible = "true"
         bedsInitiallyVisible = "true"
@@ -135,6 +137,11 @@ This controls the basic setup you need to change for your computer.  All attribu
 | 'true' or 'false'
 | false
 |-
+| useProgrammerArt
+| set to true to use the Programmer Art texture pack
+| 'true' or 'false'
+| false
+|-
 | numDownsampleThreads
 | choose how many threads (cpu cores) to use when creating the layer images
 | a number
@@ -159,6 +166,11 @@ This controls the basic setup you need to change for your computer.  All attribu
 | specifies an alternate destination file for the log file
 | a complete file path
 | 'TectonicusLog.txt' in the current directory
+|-
+| loggingLevel
+| specify the level of logging output
+| options in order from least verbose to most verbose: OFF, FATAL, ERROR, WARN, INFO, DEBUG, TRACE, ALL
+| DEBUG
 |-
 | spawnInitiallyVisible
 | specifies whether the spawn marker is already turned on when the final render is opened or not
@@ -197,7 +209,8 @@ This controls the basic setup you need to change for your computer.  All attribu
             colourDepth = "32"
 	    alphaBits = "8"
 	    numSamples = "4"
-	    tileSize = "512" />
+	    tileSize = "512"
+            useEGL = "false" />
 ```
 
 These values are used to configure your graphics card when drawing the map. All attributes are optional.
@@ -233,6 +246,11 @@ These values are used to configure your graphics card when drawing the map. All 
 | the size of the output image tiles, in pixels
 | a number between 64 and 1024
 | 512
+|-
+| useEGL
+| whether to use EGL to create an OpenGL context, useful for rendering on headless machines
+| 'true' or 'false'
+| false
 |}
 
 ==Map node==
@@ -525,12 +543,9 @@ Should contain one player name per line (the same as a minecraft ops file)
 | all
 |}
 
-== Tweeks Node (Optional) ==
+== Tweaks Node (Optional) ==
 ```
-	<tweeks	extractLwjglNatives = "true"
-		forceLoadAwt = "false"
-		force32BitNatives = "false"
-		force64BitNatives = "false" />
+	<tweaks	forceLoadAwt = "false" />
 ```
 
 These are options you shouldn't need to change, but can workaround quirks on some machines.  All attributes are optional.
@@ -542,23 +557,8 @@ These are options you shouldn't need to change, but can workaround quirks on som
 ! Possible values
 ! Default
 |-
-| extractLwjglNatives
-| whether to extract the native libraries for LWJGL before rendering
-| 'true' or 'false'
-| true
-|-
 | forceLoadAwt
 | force the loading of the Awt display system when Tectonicus starts
-| 'true' or 'false'
-| false
-|-
-| force32BitNatives
-| force the use of 32bit native library files (.dll and .so). Use this if the autodetection of 32bit or 64bit picks the wrong one for your computer
-| 'true' or 'false'
-| false
-|-
-| force64BitNatives
-| force the use of 64bit native library files (.dll and .so). Use this if the autodetection of 32bit or 64bit picks the wrong one for your computer
 | 'true' or 'false'
 | false
 |}
