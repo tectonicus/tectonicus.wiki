@@ -298,7 +298,7 @@ Increasing this number requires more memory, so making it too large may result i
 | The dimension to draw.
 | 'terra'<br> for the regular minecraft overworld<br>
 'nether'<br> for the nether dimension<br>
-'ender'<br> for The End dimension
+'end'<br> for The End dimension
 | terra
 |-
 | cameraAngle
