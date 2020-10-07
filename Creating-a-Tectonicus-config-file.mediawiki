@@ -337,19 +337,16 @@ A sub-node of the map node, this will limit the rendering to a circular area of 
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | origin
 | the center point of the circular region to include
-| no
 | a world x and z coord in the form "x, y"
 | defaults to the spawn position if not set
 |-
 | radius
 | radius (in minecraft blocks) to actually include in the map
-| no
 | a number
 | -
 |}
@@ -370,19 +367,16 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | name
 | The name of the layer.
-| no
 | The name can be anything you wish.
 | ""
 |-
 | lighting
 | the lighting style to use
-| no
 | 'day' for daylight<br>
 'night' for night time lighting<br>
 'none' for no lighting (full bright)<br>
@@ -391,7 +385,6 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 |-
 |renderStyle
 | the rendering style to use
-| no
 | 'regular' for normal drawing<br>
 'cave' for cave rendering (strips off the surface layer)<br>
 'nether' for nether rendering (strips off the nether roof)
@@ -400,7 +393,6 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 |-
 | imageFormat
 | the format to write these layer images in
-| no
 | 'png' for png files (highest quality, largest file size)<br>
 'gif' for gif files (max 256 colours per image. Good quality and file size if using default minecraft textures or another low-colour texture pack)<br>
 'jpg' for jpg files (variable quality, good for photo realistic texture packs)
@@ -408,19 +400,16 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 |-
 | imageCompressionLevel
 | the image compression level to use (only applies when using jpg image format)
-| no
 | a decimal between zero and one. 1 is highest quality.  Creating jpg tiles at 0.75 (75%) instead of the default png's will result 50%+ space savings.
 | 0.95
 |-
 | useDefaultBlocks
 | specifies whether to render using the default set of blocks or not
-| no
 | 'true' or 'false'
 | true
 |-
 | customBlocks
 | specifies the path to the xml file where custom block data is stored
-| no
 | a file path
 | none
 |}
@@ -456,19 +445,16 @@ Empty signs will always be skipped
 |-
 ! Option name
 ! Description
-! Required?
 ! Possible values
 ! Default
 |-
 | filter
 | a filter to apply when exporting view markers
-| no
 | 'all' for all views or 'none' for none
 | all
 |-
 | imageFormat
 | the format to write the view images in
-| no
 | 'png' for png files (highest quality, largest file size)<br>
 'gif' for gif files (max 256 colours per image. Good quality and file size if using default minecraft textures or another low-colour texture pack)<br>
 'jpg' for jpg files (variable quality, good for photo realistic texture packs)
@@ -476,19 +462,16 @@ Empty signs will always be skipped
 |-
 | imageCompressionLevel
 | the image compression level to use (only applies when using jpg image format)
-| no
 | a decimal between zero and one. 1 is highest quality.  Creating jpg tiles at 0.75 (75%) instead of the default png's will result 50%+ space savings.
 | 0.95
 |-
 | drawDistance
 | distance in number of blocks to show in the image
-| no
 | integer value greater than 0
 | 200
 |-
 | fov
 | the field of view of the image
-| no
 | 30 - 110 (same as Minecraft)
 | 70
 |}
