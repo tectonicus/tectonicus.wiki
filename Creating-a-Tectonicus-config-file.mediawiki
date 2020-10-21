@@ -548,7 +548,8 @@ These are options you shouldn't need to change, but can workaround quirks on som
 
 == Debug node (Optional) ==
 ```
-	<debug maxTiles = "-1" />
+	<debug maxTiles = "-1"
+         verbose = "false" />
 ```
 
 These are debugging options not intended for general use.
@@ -564,4 +565,9 @@ These are debugging options not intended for general use.
 | sets a maximum amount of tiles to draw, after which drawing stops.
 | any positive number, or -1 to disable
 | -1 (disabled)
+|-
+| verbose
+| override the log level to TRACE 
+| 'true' or 'false'
+| false
 |}
