@@ -101,7 +101,6 @@ This controls the basic setup you need to change for your computer.  All attribu
 | mode
 | controls what mode Tectonicus runs in
 | 'cmd' for command line mode <br />
-'gui' to launch the gui <br />
 'players' to just update player information (note Minecraft only reliably updates player information when you log out) <br />
 'interactive' for secret interactive mode  <br />
 'views' to update views only
