@@ -68,6 +68,9 @@ Here’s a minimal config file for creating a single map:
 <config mode = "cmd"
 	outputDir = "D:\Tectonicus\Map Render"
 	outputHtmlName = "Xoozo_Map.html"
+        htmlTitle="Tectonicus Map"
+        customStyle="custom.css"
+        customScript="custom.js"
         defaultSkin="steve"
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
@@ -116,9 +119,24 @@ This controls the basic setup you need to change for your computer.  All attribu
 | a file name
 | map.html
 |-
+|htmlTitle
+|the title for the map html page (shown in the browser tab or title bar)
+| a string
+| Tectonicus Map
+|-
+|customStyle
+|the name of a file containing custom css styles
+| a file name located in the Scripts directory (manually copy the file there after first render)
+| none
+|-
+|customScript
+|the name of a file containing custom javascript
+| a file name located in the Scripts directory (manually copy the file there after first render)
+| none
+|-
 |defaultSkin
 | the skin to use for creating the icon for players with no custom skin
-| texture pack file path or local file path
+| 'steve', 'alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri', texture pack file path or local file path
 | steve
 |-
 |minecraftJar
@@ -164,7 +182,7 @@ This controls the basic setup you need to change for your computer.  All attribu
 | logFile
 | specifies an alternate destination file for the log file
 | a complete file path
-| 'TectonicusLog.txt' in the current directory
+| 'log/tectonicus.log' in the current directory
 |-
 | loggingLevel
 | specify the level of logging output
@@ -258,11 +276,13 @@ These values are used to configure your graphics card when drawing the map. All 
 <map name=""
      worldDir="/Users/xxxx/AppData/Roaming/.minecraft/saves/My World" <!-- REQUIRED -->
      dimension="terra / nether / end"
+     origin="0,0"
      closestZoomSize="12"
      cameraAngle="45"
      cameraElevation="45"
      north="-z / +z / -x / +x" <!-- compass rose north direction -->
-     compassRose="" <!-- custom image path --> >
+     compassRose="" <!-- custom image path -->
+     useSmoothLighting="true" >
 
 </map>
 ```
@@ -285,6 +305,11 @@ Only the 'worldDir' attribute is required, all other attributes are optional.
 | This tells Tectonicus which Minecraft world to render.
 | file path
 | -
+|-
+| origin
+| the coordinate for the map center
+| a world x and z coord in the form "x, y"
+| defaults to the spawn position if not set and will be overridden if a subset is specified
 |-
 | closestZoomSize
 | When zoomed-in all the way this value determines the area that will be visible in one of the rendered picture files. Increase [x] to "widen" the camera lens of this closest view. Sometimes used in conjunction with numZoomLevels (see below).
@@ -319,6 +344,11 @@ Increasing this number requires more memory, so making it too large may result i
 | custom image for map compass rose
 | a file path
 | ""
+|-
+| useSmoothLighting
+| whether smooth lighting should be turned on for this map render
+| 'true' or 'false'
+| true
 |}
 
 ===Subset (Optional)===
@@ -473,6 +503,16 @@ Empty signs will always be skipped
 | the field of view of the image
 | 30 - 110 (same as Minecraft)
 | 70
+|-
+| width
+| the width of the image
+| 640 - 3840
+| 1920
+|-
+| height
+| the height of the image
+| 480 - 2160
+| 1080
 |}
 
 ====Players (Optional) ====
@@ -505,6 +545,16 @@ Empty signs will always be skipped
 Should contain one player name per line (the same as a minecraft ops file)
 | a file path
 | empty
+|-
+| showBeds
+| whether to include bed markers on the map or not
+| 'true' or 'false'
+| true
+|-
+| showRespawnAnchors
+| whether to include respawn anchor markers on the map or not
+| 'true' or 'false'
+| true
 |}
 
 ====Portals (Optional) ====
