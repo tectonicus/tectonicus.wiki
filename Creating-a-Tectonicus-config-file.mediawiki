@@ -69,6 +69,7 @@ Here’s a minimal config file for creating a single map:
 	outputDir = "D:\Tectonicus\Map Render"
 	outputHtmlName = "Xoozo_Map.html"
         htmlTitle="Tectonicus Map"
+        useCdn="unpkg"
         customStyle="custom.css"
         customScript="custom.js"
         defaultSkin="steve"
@@ -123,6 +124,11 @@ This controls the basic setup you need to change for your computer.  All attribu
 |the title for the map html page (shown in the browser tab or title bar)
 | a string
 | Tectonicus Map
+|-
+|useCdn
+|use a cdn for 3rd party javascript libraries
+| 'unpkg', 'cdnjs', 'jsdelivr'
+| none
 |-
 |customStyle
 |the name of a file containing custom css styles
