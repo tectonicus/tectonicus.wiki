@@ -83,7 +83,6 @@ Here’s a minimal config file for creating a single map:
 	eraseOutputDir = "false"
 	useCache = "true"
 	cacheDir = "D:\Minecraft\Tectonicus\Map Render\Cache"
-	logFile = "D:\Minecraft\Tectonicus\Map Render\Log.txt"
         loggingLevel = "DEBUG"
         spawnInitiallyVisible = "true"
         playersInitiallyVisible = "true"
@@ -184,11 +183,6 @@ This controls the basic setup you need to change for your computer.  All attribu
 | specify a path to where the tectonicus cache file will be stored. usually this should be a folder in the output directory
 | a directory path
 | outputDir/Cache
-|-
-| logFile
-| specifies an alternate destination file for the log file
-| a complete file path
-| 'log/tectonicus.log' in the current directory
 |-
 | loggingLevel
 | specify the level of logging output
