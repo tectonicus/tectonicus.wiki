@@ -144,6 +144,11 @@ This controls the basic setup you need to change for your computer.  All attribu
 | 'steve', 'alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri', texture pack file path or local file path
 | steve
 |-
+| singlePlayerName
+| Minecraft 1.2 and older worlds do not store your single player name. If mapping a single player world set your name here so that your player marker and skin show up correctly
+| any minecraft user name
+| empty
+|-
 |minecraftJar
 | specifies the path to your client minecraft.jar which Tectonicus reads (not runs) for resources such as texture packs.
 | a file path
