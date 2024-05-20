@@ -89,7 +89,9 @@ Here’s a minimal config file for creating a single map:
         bedsInitiallyVisible = "true"
         signsInitiallyVisible = "true"
         portalsInitiallyVisible = "true"
-        viewsInitiallyVisible = "true" />
+        viewsInitiallyVisible = "true" 
+        chestsInitiallyVisible = "false"
+        beaconsInitiallyVisible = "true" />
 ```
 
 This controls the basic setup you need to change for your computer.  All attributes are optional.
@@ -195,32 +197,42 @@ This controls the basic setup you need to change for your computer.  All attribu
 | DEBUG
 |-
 | spawnInitiallyVisible
-| specifies whether the spawn marker is already turned on when the final render is opened or not
+| specifies whether the spawn marker is visible when the map is first opened
 | 'true' or 'false'
 | true
 |-
 | playersInitiallyVisible
-| specifies whether players are already turned on when the final render is opened or not
+| specifies whether player markers are visible when the map is first opened
 | 'true' or 'false'
 | true
 |-
 | bedsInitiallyVisible
-| specifies whether beds are already turned on when the final render is opened or not
+| specifies whether bed markers are visible when the map is first opened
 | 'true' or 'false'
 | true
 |-
 | signsInitiallyVisible
-| specifies whether signs are already turned on when the final render is opened or not
+| specifies whether sign markers are visible when the map is first opened
 | 'true' or 'false'
 | true
 |-
 | portalsInitiallyVisible
-| specifies whether portals are already turned on when the final render is opened or not
+| specifies whether portal markers are visible when the map is first opened
 | 'true' or 'false'
 | true
 |-
 | viewsInitiallyVisible
-| specifies whether views are already turned on when the final render is opened or not
+| specifies whether view markers are visible when the map is first opened
+| 'true' or 'false'
+| true
+|-
+| chestsInitiallyVisible
+| specifies whether chest markers are visible when the map is first opened
+| 'true' or 'false'
+| false
+|-
+| beaconsInitiallyVisible
+| specifies whether beacon markers are visible when the map is first opened
 | 'true' or 'false'
 | true
 |}
@@ -522,7 +534,7 @@ Empty signs will always be skipped
 
 ====Players (Optional) ====
 ```
-<players filter="all" playerFilterFile="players.txt" />
+<players filter="all" playerFilterFile="players.txt" showBeds="true" showRespawnAnchors="true" />
 ```
 
 {| class="wikitable"
@@ -579,6 +591,43 @@ Should contain one player name per line (the same as a minecraft ops file)
 | 'all' for all portals or 'none' for none
 | all
 |}
+
+====Chests (Optional) ====
+```
+<chests filter="all" />
+```
+
+{| class="wikitable"
+|-
+! Option name
+! Description
+! Possible values
+! Default
+|-
+| filter
+| a filter to apply when exporting chest markers
+| 'all' for all chests, 'none' for none, 'player' for player placed
+| none
+|}
+
+====Beacons (Optional) ====
+```
+<beacons filter="all" />
+```
+
+{| class="wikitable"
+|-
+! Option name
+! Description
+! Possible values
+! Default
+|-
+| filter
+| a filter to apply when exporting beacon markers
+| 'all' for all beacons, 'none' for none, 'activated' for activated beacons
+| all
+|}
+
 
 == Tweaks Node (Optional) ==
 ```
