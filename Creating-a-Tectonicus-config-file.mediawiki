@@ -292,7 +292,7 @@ These values are used to configure your graphics card when drawing the map. All 
 <!-- Maps to process (must have at least one map) -->
 <map name=""
      worldDir="/Users/xxxx/AppData/Roaming/.minecraft/saves/My World" <!-- REQUIRED -->
-     dimension="terra / nether / end"
+     dimension="overworld / nether / end"
      origin="0,0"
      closestZoomSize="12"
      cameraAngle="45"
@@ -337,10 +337,10 @@ Increasing this number requires more memory, so making it too large may result i
 |-
 | dimension
 | The dimension to draw.
-| 'terra'<br> for the regular minecraft overworld<br>
+| 'overworld'<br> for the regular minecraft overworld<br>
 'nether'<br> for the nether dimension<br>
 'end'<br> for The End dimension
-| terra
+| overworld
 |-
 | cameraAngle
 | Use this command to change the orientation of north. The default setting of 45 produces an oblique view with north at the upper right of the map (north west at the top). Increase this number to rotate the map’s cardinal directions counter-clockwise (or decrease to rotate clockwise).  90 (or -270) will give you north at the top, 225 (or -45) will give you north at the bottom left and south east at the top; and so on.
