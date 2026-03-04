@@ -70,30 +70,30 @@ Here’s a minimal config file for creating a single map:
 <config mode = "cmd"
 	outputDir = "D:\Tectonicus\Map Render"
 	outputHtmlName = "Xoozo_Map.html"
-        htmlTitle="Tectonicus Map"
-        useCdn="unpkg"
-        customStyle="custom.css"
-        customScript="custom.js"
-        defaultSkin="steve"
+    htmlTitle="Tectonicus Map"
+    useCdn="unpkg"
+    customStyle="custom.css"
+    customScript="custom.js"
+    defaultSkin="steve"
 	minecraftJar = "filepath to minecraft.jar"
 	texturePack = "/Users/xxx/Texture pack.jar"
 	useOldColorPalette = "false"
-        useProgrammerArt = "false"
-        numZoomLevels = "8"
-        singlePlayerName = ""
+    useProgrammerArt = "false"
+    numZoomLevels = "8"
+    singlePlayerName = ""
 	numDownsampleThreads = "2"
 	eraseOutputDir = "false"
 	useCache = "true"
 	cacheDir = "D:\Minecraft\Tectonicus\Map Render\Cache"
-        loggingLevel = "DEBUG"
-        spawnInitiallyVisible = "true"
-        playersInitiallyVisible = "true"
-        bedsInitiallyVisible = "true"
-        signsInitiallyVisible = "true"
-        portalsInitiallyVisible = "true"
-        viewsInitiallyVisible = "true" 
-        chestsInitiallyVisible = "false"
-        beaconsInitiallyVisible = "true" />
+    loggingLevel = "DEBUG"
+    spawnInitiallyVisible = "true"
+    playersInitiallyVisible = "true"
+    bedsInitiallyVisible = "true"
+    signsInitiallyVisible = "true"
+    portalsInitiallyVisible = "true"
+    viewsInitiallyVisible = "true" 
+    chestsInitiallyVisible = "false"
+    beaconsInitiallyVisible = "true" />
 ```
 
 This controls the basic setup you need to change for your computer.  All attributes are optional.
@@ -132,9 +132,9 @@ This controls the basic setup you need to change for your computer.  All attribu
 ```xml
 <rasteriser type = "lwjgl"
             colourDepth = "32"
-	    alphaBits = "8"
-	    numSamples = "4"
-	    tileSize = "512"
+	        alphaBits = "8"
+	        numSamples = "4"
+	        tileSize = "512"
             useEGL = "false" />
 ```
 
@@ -207,11 +207,11 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 <!-- A generated map layer -->
 <layer  name = "Day"
         lighting = "day"
-	renderStyle = "normal"
-	imageFormat = "png"
-	imageCompressionLevel = "1.0"		
-	useDefaultBlocks="true"
-	customBlocks="/Users/xxx/TectonicusTests/customBlocks.xml" />
+	    renderStyle = "normal"
+	    imageFormat = "png"
+	    imageCompressionLevel = "1.0"		
+	    useDefaultBlocks="true"
+	    customBlocks="/Users/xxx/TectonicusTests/customBlocks.xml" />
 ```
 
 | Option name | Description | Possible values | Default |
@@ -309,7 +309,7 @@ These are options you shouldn't need to change, but can workaround quirks on som
 
 ```xml
 	<debug maxTiles = "-1"
-         verbose = "false" />
+           verbose = "false" />
 ```
 
 These are debugging options not intended for general use.
