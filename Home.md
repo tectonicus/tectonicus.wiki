@@ -67,33 +67,33 @@ Here’s a minimal config file for creating a single map:
 ### Config node
 
 ```xml
-<config mode = "cmd"
-	outputDir = "D:\Tectonicus\Map Render"
-	outputHtmlName = "Xoozo_Map.html"
+<config mode="cmd"
+	outputDir="D:\Tectonicus\Map Render"
+	outputHtmlName="Xoozo_Map.html"
     htmlTitle="Tectonicus Map"
     useCdn="unpkg"
     customStyle="custom.css"
     customScript="custom.js"
     defaultSkin="steve"
-	minecraftJar = "filepath to minecraft.jar"
-	texturePack = "/Users/xxx/Texture pack.jar"
-	useOldColorPalette = "false"
-    useProgrammerArt = "false"
-    numZoomLevels = "8"
-    singlePlayerName = ""
-	numDownsampleThreads = "2"
-	eraseOutputDir = "false"
-	useCache = "true"
-	cacheDir = "D:\Minecraft\Tectonicus\Map Render\Cache"
-    loggingLevel = "DEBUG"
-    spawnInitiallyVisible = "true"
-    playersInitiallyVisible = "true"
-    bedsInitiallyVisible = "true"
-    signsInitiallyVisible = "true"
-    portalsInitiallyVisible = "true"
-    viewsInitiallyVisible = "true" 
-    chestsInitiallyVisible = "false"
-    beaconsInitiallyVisible = "true" />
+	minecraftJar="filepath to minecraft.jar"
+	texturePack="/Users/xxx/Texture pack.jar"
+	useOldColorPalette="false"
+    useProgrammerArt="false"
+    numZoomLevels="8"
+    singlePlayerName=""
+	numDownsampleThreads="2"
+	eraseOutputDir="false"
+	useCache="true"
+	cacheDir="D:\Minecraft\Tectonicus\Map Render\Cache"
+    loggingLevel="DEBUG"
+    spawnInitiallyVisible="true"
+    playersInitiallyVisible="true"
+    bedsInitiallyVisible="true"
+    signsInitiallyVisible="true"
+    portalsInitiallyVisible="true"
+    viewsInitiallyVisible="true" 
+    chestsInitiallyVisible="false"
+    beaconsInitiallyVisible="true" />
 ```
 
 This controls the basic setup you need to change for your computer.  All attributes are optional.
@@ -130,12 +130,12 @@ This controls the basic setup you need to change for your computer.  All attribu
 ### Rasteriser node (Optional)
 
 ```xml
-<rasteriser type = "lwjgl"
-            colourDepth = "32"
-	        alphaBits = "8"
-	        numSamples = "4"
-	        tileSize = "512"
-            useEGL = "false" />
+<rasteriser type="lwjgl"
+            colourDepth="32"
+	        alphaBits="8"
+	        numSamples="4"
+	        tileSize="512"
+            useEGL="false" />
 ```
 
 These values are used to configure your graphics card when drawing the map. All attributes are optional.
@@ -205,11 +205,11 @@ A sub-node of the map node.  This controls how the map layers appear in the fina
 
 ```xml
 <!-- A generated map layer -->
-<layer  name = "Day"
-        lighting = "day"
-	    renderStyle = "normal"
-	    imageFormat = "png"
-	    imageCompressionLevel = "1.0"		
+<layer  name="Day"
+        lighting="day"
+	    renderStyle="normal"
+	    imageFormat="png"
+	    imageCompressionLevel="1.0"		
 	    useDefaultBlocks="true"
 	    customBlocks="/Users/xxx/TectonicusTests/customBlocks.xml" />
 ```
@@ -296,7 +296,7 @@ Sub-nodes of a map node, these options control which markers appear on the final
 ### Tweaks Node (Optional)
 
 ```xml
-<tweaks	forceLoadAwt = "false" />
+<tweaks	forceLoadAwt="false" />
 ```
 
 These are options you shouldn't need to change, but can workaround quirks on some machines.  All attributes are optional.
@@ -308,8 +308,8 @@ These are options you shouldn't need to change, but can workaround quirks on som
 ### Debug node (Optional)
 
 ```xml
-	<debug maxTiles = "-1"
-           verbose = "false" />
+	<debug maxTiles="-1"
+           verbose="false" />
 ```
 
 These are debugging options not intended for general use.
