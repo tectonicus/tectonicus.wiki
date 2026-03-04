@@ -68,23 +68,23 @@ Here’s a minimal config file for creating a single map:
 
 ```xml
 <config mode="cmd"
-	outputDir="D:\Tectonicus\Map Render"
-	outputHtmlName="Xoozo_Map.html"
+    outputDir="D:\Tectonicus\Map Render"
+    outputHtmlName="Xoozo_Map.html"
     htmlTitle="Tectonicus Map"
     useCdn="unpkg"
     customStyle="custom.css"
     customScript="custom.js"
     defaultSkin="steve"
-	minecraftJar="filepath to minecraft.jar"
-	texturePack="/Users/xxx/Texture pack.jar"
-	useOldColorPalette="false"
+    minecraftJar="filepath to minecraft.jar"
+    texturePack="/Users/xxx/Texture pack.jar"
+    useOldColorPalette="false"
     useProgrammerArt="false"
     numZoomLevels="8"
     singlePlayerName=""
-	numDownsampleThreads="2"
-	eraseOutputDir="false"
-	useCache="true"
-	cacheDir="D:\Minecraft\Tectonicus\Map Render\Cache"
+    numDownsampleThreads="2"
+    eraseOutputDir="false"
+    useCache="true"
+    cacheDir="D:\Minecraft\Tectonicus\Map Render\Cache"
     loggingLevel="DEBUG"
     spawnInitiallyVisible="true"
     playersInitiallyVisible="true"
@@ -132,9 +132,9 @@ This controls the basic setup you need to change for your computer.  All attribu
 ```xml
 <rasteriser type="lwjgl"
             colourDepth="32"
-	        alphaBits="8"
-	        numSamples="4"
-	        tileSize="512"
+            alphaBits="8"
+            numSamples="4"
+            tileSize="512"
             useEGL="false" />
 ```
 
@@ -153,15 +153,16 @@ These values are used to configure your graphics card when drawing the map. All 
 
 ```xml
 <!-- Maps to process (must have at least one map) -->
+<!-- worldDir is required -->
 <map name=""
-     worldDir="/Users/xxxx/AppData/Roaming/.minecraft/saves/My World" <!-- REQUIRED -->
+     worldDir="/Users/xxxx/AppData/Roaming/.minecraft/saves/My World"
      dimension="overworld / nether / end"
      origin="0,0"
      closestZoomSize="12"
      cameraAngle="45"
      cameraElevation="45"
-     north="-z / +z / -x / +x" <!-- compass rose north direction -->
-     compassRose="" <!-- custom image path -->
+     north="-z / +z / -x / +x"
+     compassRose="<path to custom image>"
      useSmoothLighting="true" >
 
 </map>
@@ -253,7 +254,10 @@ Sub-nodes of a map node, these options control which markers appear on the final
 ##### Players (Optional)
 
 ```xml
-<players filter="all" playerFilterFile="players.txt" showBeds="true" showRespawnAnchors="true" />
+<players filter="all"
+         playerFilterFile="players.txt"
+         showBeds="true"
+         showRespawnAnchors="true" />
 ```
 
 | Option name | Description | Possible values | Default |
@@ -296,7 +300,7 @@ Sub-nodes of a map node, these options control which markers appear on the final
 ### Tweaks Node (Optional)
 
 ```xml
-<tweaks	forceLoadAwt="false" />
+<tweaks forceLoadAwt="false" />
 ```
 
 These are options you shouldn't need to change, but can workaround quirks on some machines.  All attributes are optional.
@@ -308,8 +312,8 @@ These are options you shouldn't need to change, but can workaround quirks on som
 ### Debug node (Optional)
 
 ```xml
-	<debug maxTiles="-1"
-           verbose="false" />
+<debug maxTiles="-1"
+       verbose="false" />
 ```
 
 These are debugging options not intended for general use.
