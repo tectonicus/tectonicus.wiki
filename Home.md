@@ -185,14 +185,19 @@ Only the 'worldDir' attribute is required, all other attributes are optional.
 
 #### Subset (Optional)
 
-A sub-node of the map node, this will limit the rendering to a circular area of the world map of specified location and size, rather than rendering the entire map. This is useful when testing Tectonicus options to drastically reduce rendering time.
+A sub-node of the map node, this will limit the rendering to a circular or rectangular area of the world map of specified location and size, rather than rendering the entire map. This is useful when testing Tectonicus options to drastically reduce rendering time.
 
 ```xml
 <!-- Limit world rendering to a sub region. Optional, omit for the full world -->
-<!-- Radius is in world units. Remove 'origin' to center around the spawn point -->
+<!-- Radius, width and depth are in world units(blocks). Remove 'origin' to center around the spawn point -->
 <subset>
 	<CircularSubset origin="0, 0" radius="200" />  <!-- note capital ‘C’ -->
 </subset>
+<!-- or -->
+<subset>
+	<RectangularSubset origin="0, 0" width="200" depth="200" />  <!-- note capital ‘R’ -->
+</subset>
+
 ```
 
 | Option name | Description | Possible values | Default |
